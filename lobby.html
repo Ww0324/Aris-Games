@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aris Games · 霓虹街机厅</title>
+<meta name="theme-color" content="#08041e">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06031e;color:white;font:16px system-ui,"Microsoft YaHei",sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+body:before{content:"";z-index:-1;background:linear-gradient(#05022022,transparent 64%,#05032277),url(city.webp) center/100% 100%;position:fixed;inset:0}
+header,footer,.info,.meta,.hint,.select{display:flex;align-items:center;justify-content:space-between}
+header,footer,.select,.meta,.hint{font:bold 13px 'Courier New',monospace;letter-spacing:1.5px}
+header{width:100%;padding:24px 4% 10px;text-shadow:0 2px 6px #000}
+header b{display:flex;align-items:center;gap:12px;font-size:16px}
+header svg{width:34px;fill:#5afcff;filter:drop-shadow(0 0 7px #00caff)}
+.hearts{color:#ff4ca5;letter-spacing:5px;filter:drop-shadow(0 0 5px #fa198c);display:flex;gap:7px}
+.hearts svg{fill:currentColor;width:21px;filter:none}
+main{width:min(76%,1070px);margin:auto 0;padding:24px 0 36px}
+h1{margin:0 auto;max-width:720px;width:77%;transform:skew(-8deg);filter:drop-shadow(0 5px 1px #14022d) drop-shadow(0 0 19px #831cff88)}
+h1 svg{width:100%;display:block;overflow:visible}
+.select{justify-content:center;gap:18px;color:#ffdc66;text-shadow:0 0 12px #ff7600a8;margin:clamp(28px,4.6vh,60px) 0 25px;font-size:16px;letter-spacing:4px}
+.select:before,.select:after{content:"";width:66px;height:8px;background:repeating-linear-gradient(110deg,#ffbe4f 0 5px,transparent 5px 9px);mask-image:linear-gradient(90deg,transparent,black)}
+.select:after{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,40px)}
+a{--c:#40faff;--glow:#03dbfb66;display:block;background:linear-gradient(145deg,#142043,#090820 72%);color:white;text-decoration:none;border:2px solid var(--c);border-radius:15px;padding:8px;box-shadow:0 0 0 5px #0c0626,0 0 0 6px var(--glow),0 0 26px var(--glow),inset 0 0 15px var(--glow),0 11px 0 #09041f;transition:transform .18s,box-shadow .18s;position:relative}
+a+a{--c:#ff55ba;--glow:#ff169d77;background:linear-gradient(145deg,#331843,#110826 72%)}
+a:hover,a:focus-visible{transform:translateY(-7px);box-shadow:0 0 0 4px #120928,0 0 0 6px var(--c),0 0 42px var(--glow),inset 0 0 22px var(--glow);outline:none}
+.art{position:relative;overflow:hidden;border-radius:8px;background:#110832}
+.art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#10032a20 3px 4px);box-shadow:inset 0 0 16px #0c092783}
+img{display:block;width:100%;aspect-ratio:2.18;object-fit:cover;transition:transform .35s}
+a:hover img,a:focus-visible img{transform:scale(1.045)}
+.info{padding:18px 14px 15px;gap:6px}
+.meta{justify-content:start;color:var(--c);font-size:12px;gap:10px}
+.meta i{background:var(--c);width:4px;height:4px}
+h2{margin:6px 0 0;letter-spacing:-.6px;font:bold clamp(21px,2.1vw,32px) Arial,sans-serif}
+.play{display:flex;justify-content:center;align-items:center;gap:9px;background:var(--c);padding:11px 17px;border-radius:5px;color:#0c0926;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 54%,#180526),0 0 18px var(--glow);font-weight:900;white-space:nowrap;font-size:14px}
+.play:before{content:"";border:6px solid transparent;border-left:9px solid;border-right:0}
+a:active .play{transform:translateY(3px)}
+.hint{width:fit-content;margin:40px auto 0;gap:12px;background:#090522ed;border:1px solid #62449b;border-radius:8px;padding:10px 18px;color:#e1dcff;font-size:13px;letter-spacing:1px}
+kbd{border:1px solid #9b90d5;border-bottom-width:3px;padding:3px 7px;border-radius:4px;color:#fff;background:#211842}
+footer{padding:16px 4%;color:#c9b7ed;width:100%;font-size:12px;text-shadow:0 1px 5px #000;background:linear-gradient(transparent,#05021ad9)}
+footer b{color:#ffe078}
+@media(max-width:1050px){main{width:83%}.info{padding:14px 6px}.play{padding:10px}.meta{letter-spacing:0}}
+@media(max-width:760px){main{width:min(87%,480px);padding:16px 0}body:before{background-size:auto 100%,auto 100%;background-position:center,28% center}header{padding:17px 6%}header b{font-size:12px}header svg{width:26px}.hearts svg{width:16px}h1{width:94%}.grid{grid-template-columns:1fr;gap:25px}.select{font-size:12px;letter-spacing:2px;margin:23px 0 20px;gap:10px}.select:before,.select:after{width:32px}img{aspect-ratio:2.65}.info{padding:11px 6px 8px}.play{font-size:13px}.hint{display:none}footer{font-size:10px;letter-spacing:.5px;padding:18px 6%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><b><svg viewBox="0 0 11 8" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H2V5H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM2 7h2v1H2zm5 0h2v1H7z"/></svg>ARIS ARCADE</b><div class="hearts" aria-hidden="true"><svg viewBox="0 0 11 9"><path id="heart" d="M1 0H4V1H5V2H6V1H7V0H10V1H11V4H10V5H9V6H8V7H7V8H6V9H5V8H4V7H3V6H2V5H1V4H0V1H1Z"/></svg><svg viewBox="0 0 11 9"><use href="#heart"/></svg><svg viewBox="0 0 11 9"><use href="#heart"/></svg></div></header>
+<main>
+<h1 aria-label="Aris Games"><svg viewBox="-1 -1 60 10" aria-hidden="true"><defs>
+<linearGradient id="cyan" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#bfffff"/><stop offset=".49" stop-color="#42faff"/><stop offset="1" stop-color="#00a6fa"/></linearGradient>
+<linearGradient id="pink" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#ffabf7"/><stop offset=".49" stop-color="#ff52d3"/><stop offset="1" stop-color="#fb1683"/></linearGradient>
+<path id="A" fill-rule="evenodd" d="M0 7V1H1V0H5V1H6V7H4V5H2V7ZM2 2V3.5H4V2Z"/>
+<path id="S" d="M1 0H6V1.6H2V2.7H5V3.4H6V6H5V7H0V5.4H4V4.3H1V3.6H0V1H1Z"/>
+<g id="aris"><use href="#A"/><path fill-rule="evenodd" d="M7 7V0H12V1H13V4H12V5H13V7H11V5H10V4.5H9V7ZM9 1.6V3H11V1.6Z"/><path d="M14 0H16V7H14Z"/><use href="#S" x="17"/></g>
+<g id="games"><path d="M26 1H27V0H32V1.7H28V5.3H30V4.3H29V3H32V7H27V6H26Z"/><use href="#A" x="33"/><path d="M40 7V0H42V1H43V2H44V1H45V0H47V7H45V3H44V5H43V3H42V7ZM48 0H53V1.6H50V2.7H53V4.3H50V5.4H53V7H48Z"/><use href="#S" x="54"/></g></defs>
+<g transform="scale(.965 1)"><g stroke="#100435" stroke-width=".72"><use href="#aris" y=".75" fill="#2440af"/><use href="#games" y=".75" fill="#a31388"/></g><use href="#aris" y=".65" fill="#2440af"/><use href="#games" y=".65" fill="#a31388"/><use href="#aris" fill="url(#cyan)"/><use href="#games" fill="url(#pink)"/></g></svg></h1>
+<div class="select">SELECT GAME</div>
+<div class="grid">
+<a href="./aurora/"><div class="art"><img src="aurora.webp" alt=""></div><div class="info"><div><div class="meta">01<i></i>无尽跑酷</div><h2>Aurora Express</h2></div><span class="play">开始游戏</span></div></a>
+<a href="./bell-and-bow/"><div class="art"><img src="bell.webp" alt=""></div><div class="info"><div><div class="meta">02<i></i>模拟经营</div><h2>Bell &amp; Bow</h2></div><span class="play">开始游戏</span></div></a>
+</div>
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> 选择游戏　<kbd>ENTER</kbd> 开始</div>
+</main>
+<footer><span>© ARIS GAMES</span><b>FREE PLAY</b></footer>
+<script>
+const games=[...document.querySelectorAll('.grid a')];
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+ if(!step)return;
+ e.preventDefault();
+ const i=games.indexOf(document.activeElement);
+ games[i<0?(step>0?0:games.length-1):(i+step+games.length)%games.length].focus()
+})
+</script></html>
