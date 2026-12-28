@@ -23,6 +23,8 @@ jobs:
           cat games.zip.part00 games.zip.part01 games.zip.part02 > games.zip
           echo '54bef58acf8324b7db814184c58d00ac32cde8c2d648333a55c05b4957cdfe93  games.zip' | sha256sum -c -
           unzip -q games.zip -d public
+          cp lobby.html public/index.html
+          cp aurora.webp bell.webp city.webp public/
           test -s public/index.html
           for game in aurora bell-and-bow; do
             test -s public/$game/index.html
