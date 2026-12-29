@@ -32,6 +32,8 @@ jobs:
           test -s public/FocusClass/Build/FocusClass_Web.wasm
           cp room.webp chalk.webp public/
           test -s public/index.html
+          # Keep the owner's lobby name unless they explicitly request a rename.
+          grep -Fq '<title>Aris’s Game Lobby</title>' public/index.html
           for game in aurora bell-and-bow lastfish tidebay; do
             test -s public/$game/index.html
             test -s public/$game/Build/Site.wasm
