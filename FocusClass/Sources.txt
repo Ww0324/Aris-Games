@@ -1,0 +1,17 @@
+上课专心点！ ｜ 随包资源与来源
+
+以下相对链接相对于包内本文件。项目新作由 AI 辅助编写矢量、合成与谱面程序，无第三方插画、真人、录音、采样、游戏原曲或临摹角色。项目新作按 CC0 1.0 提供给使用者，在提供者有权许可的范围内允许使用、修改、商用和再分发，无署名要求。对外以 CC0 发布前须由权利人确认该声明。它们没有第三方开源站点或可独立核验的历史授权记录。
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+./Source/art.js → ./Source/同名.svg → ./Art/同名.png（Inkscape 渲染）。每一项均为上述项目新作，CC0 1.0
+Room 教室，Desk 前景，Idle 站姿，Wind 抬手，Throw 出手，Feint 收势，Chalk 粉笔，Eraser 橡皮，Book 课本，Left 左，Right 右，Up 上，Down 下，Seal 印章。Layout.png 为以上素材及 Noto 字体渲染的构图示意，不作游戏背景。
+./Source/score.py → ./Music/ 和 ./Charts/ 。每一项均为上述项目新作，CC0 1.0
+Lesson1.wav + Lesson1.json 早读，Lesson2.wav + Lesson2.json 自习，Lesson3.wav + Lesson3.json 听写，Lesson4.wav + Lesson4.json 拖堂。
+tap.wav 木击，bell.wav 铃音，snare.wav 短鼓，hat.wav 擦声，kick.wav 低鼓。纯数学合成，无采样。制作程序用 Python + numpy + scipy，运行游戏无需安装。
+./Font/ClassNote.otf 源自 Noto Sans CJK SC Regular 子集，已改名，© 2014–2021 Adobe。原始发行包 fonts-noto-cjk，https://packages.debian.org/stable/fonts/fonts-noto-cjk
+上游 https://github.com/notofonts/noto-cjk/tree/main/Sans
+授权 https://openfontlicense.org/open-font-license-official-text/ SIL OFL 1.1。可嵌入、修改和随游戏分发，禁止单独售卖字体。字体衍生版本保留 OFL，随 Windows、网页与源码发布保留 ./Font/OFL.txt 的版权及许可，勿以原作者名义背书。字体不适用 CC0。
+玩法研究，仅作参考，无打包素材
+https://store.steampowered.com/app/1585220/Melatonin/ 动画与声音提示拍点
+https://store.steampowered.com/app/774181/Rhythm_Doctor/ 计拍和延迟反应
+隐私检查范围为素材与交付文本。仅虚构插画和合成音色。没有真实课堂照片、真人面孔、人声、账户数据或地理坐标。版权机构名为必要授权信息。

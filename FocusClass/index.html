@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>上课专心点！</title>
+<style>html,body{background:#292942;color:#fff8dc;margin:0;height:100%;display:grid;place-items:center}canvas{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);display:block;outline:none}aside{position:absolute;pointer-events:none;font:24px sans-serif;letter-spacing:3px;text-align:center}progress{display:block;margin:18px auto;accent-color:#ffcf57}</style></head>
+<body><canvas id="room" tabindex="0" width="1600" height="900" aria-label="上课专心点！用方向键选择，空格确认"></canvas><aside>正在翻开课本…<progress max="1" value="0"></progress></aside>
+<script src="Build/FocusClass_Web.loader.js"></script><script>
+const room=document.querySelector('canvas'),loading=document.querySelector('aside');let game;
+room.addEventListener('pointerdown',()=>room.focus({preventScroll:true}));
+room.addEventListener('keydown',e=>{if(document.activeElement===room&&['Space','ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].includes(e.code))e.preventDefault()},true);
+function pause(){if(game)game.SendMessage('FocusClass','Background','blur')}
+room.addEventListener('blur',pause);window.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+// Match all four 44.1 kHz recordings at decode time. Some Unity Web players
+// otherwise apply the device/clip sample-rate ratio again on clip changes.
+const AudioCtor=window.AudioContext||window.webkitAudioContext;
+if(AudioCtor){
+ window.AudioContext=class extends AudioCtor {
+   constructor(options){
+     window.AudioContext=AudioCtor;
+     try{super({...options,sampleRate:44100})}catch(e){super(options)}
+   }
+ };
+}
+const base='Build/FocusClass_Web.';
+createUnityInstance(room,{dataUrl:base+'data',frameworkUrl:base+'framework.js',codeUrl:base+'wasm',streamingAssetsUrl:'StreamingAssets',companyName:'LastRowStudio',productName:'FocusClass',productVersion:'1.0',devicePixelRatio:Math.min(devicePixelRatio,2)},p=>loading.querySelector('progress').value=p).then(g=>{game=g;loading.remove()}).catch(e=>{loading.textContent='课本加载失败，请刷新重试';console.error(e)});
+</script></body></html>
+
+

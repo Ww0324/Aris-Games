@@ -27,6 +27,9 @@ jobs:
           echo "60f7f4a1f6cc6d2d6ed38501b0fd8f1a03641cf63027c9bc35ad2cda888d2e64  extra.zip" | sha256sum -c -
           unzip -q extra.zip -d public
           cp lobby.html public/index.html
+          cp -R FocusClass public/
+          test -s public/FocusClass/index.html
+          test -s public/FocusClass/Build/FocusClass_Web.wasm
           cp aurora.webp bell.webp city.webp lastfish.svg tidebay.svg public/
           test -s public/index.html
           for game in aurora bell-and-bow lastfish tidebay; do
