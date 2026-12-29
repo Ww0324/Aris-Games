@@ -42,8 +42,55 @@ footer b{color:#ffe078}
 @media(max-width:1050px){main{width:83%}.info{padding:14px 6px}.play{padding:10px}.meta{letter-spacing:0}}
 @media(max-width:760px){main{width:min(87%,480px);padding:16px 0}body:before{background-size:auto 100%,auto 100%;background-position:center,28% center}header{padding:17px 6%}header b{font-size:12px}header svg{width:26px}.hearts svg{width:16px}h1{width:94%}.grid{grid-template-columns:1fr;gap:25px}.select{font-size:12px;letter-spacing:2px;margin:23px 0 20px;gap:10px}.select:before,.select:after{width:32px}img{aspect-ratio:2.65}.info{padding:11px 6px 8px}.play{font-size:13px}.hint{display:none}footer{font-size:10px;letter-spacing:.5px;padding:18px 6%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{isolation:isolate}
+body:before{z-index:-3}
+.night,.light,.sky,.road{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.night{z-index:-2}
+.light{background:url(city.webp) center/100% 100%;filter:brightness(1.8) saturate(1.22);mix-blend-mode:screen;animation:neon 5.7s linear infinite}
+.light:nth-child(1){clip-path:inset(10% 93% 72% 0)}
+.light:nth-child(2){clip-path:inset(9% 0 72% 93%);animation-delay:-3.2s}
+.light:nth-child(3){clip-path:inset(28% 87% 45% 0);animation:breath 3.3s ease-in-out infinite alternate}
+.light:nth-child(4){clip-path:inset(28% 0 45% 87%);animation:breath 3.9s ease-in-out -3s infinite alternate}
+.light:nth-child(5){clip-path:inset(76% 0 0);animation:breath 2.8s ease-in-out -1s infinite alternate;mask-image:linear-gradient(90deg,black,transparent 28%,transparent 72%,black)}
+@keyframes neon{0%,33%,38%,45%,78%,100%{opacity:.66}35%,41%{opacity:.04}43%,69%{opacity:1}87%{opacity:.24}}
+@keyframes breath{from{opacity:.04}to{opacity:.7}}
+.sky i{position:absolute;width:3px;height:3px;background:currentColor;box-shadow:0 0 8px;animation:twinkle 4s infinite}
+@keyframes twinkle{0%,100%{opacity:.08;transform:scale(.4)}48%{opacity:1;transform:scale(1.2)}}
+.sky i:nth-child(5n){box-shadow:0 3px,0 -3px,3px 0,-3px 0,0 0 9px}
+.road{top:75%;mask-image:linear-gradient(transparent,#000 40%,transparent)}
+.road:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#ff48bc,#64ffff,#ff48bc);box-shadow:0 0 12px #e718fa;animation:travel 4s ease-in infinite}
+@keyframes travel{from{transform:translateY(0);opacity:.12}to{transform:translateY(25vh);opacity:.65}}
+.select:before,.select:after{animation:dash 1s steps(10) infinite}
+@keyframes dash{to{background-position:19.16px 0}}
+.hearts svg{animation:beat 4s infinite}
+.hearts svg:nth-child(2){animation-delay:.22s}.hearts svg:nth-child(3){animation-delay:.44s}
+@keyframes beat{0%,14%,100%{transform:scale(1)}7%{transform:scale(1.22);fill:#ffd0ee}}
+.grid a:nth-child(3){--c:#ffd365;--glow:#ffab3266;background:linear-gradient(145deg,#40213e,#100921 72%)}
+.grid a:nth-child(4){--c:#74ffbd;--glow:#24ffa655;background:linear-gradient(145deg,#122946,#080f26 72%)}
+button{cursor:pointer;color:#b2faff;background:#090522dc;border:1px solid #6260a1;border-radius:6px;padding:6px 10px;font:bold 12px monospace}
+button:hover{border-color:cyan}
+@media(min-width:761px){
+ header{padding:12px 4% 0}footer{padding:4px 4% 10px}
+ main{width:min(75%,1100px,max(680px,115vh));padding:10px 0}
+ h1{width:min(62%,72vh)}
+ .select{margin:2.1vh 0;font-size:14px}
+ .grid{gap:clamp(20px,3vh,32px) 2.3vw}
+ .art img{aspect-ratio:3.13}
+ .info{padding:10px 10px 6px}
+ .play{padding:8px 13px;font-size:13px}
+ h2{font-size:clamp(20px,2.7vh,30px);margin-top:3px}
+ .hint{margin:3vh auto 0;padding:6px 14px}
+}
+@media(max-width:760px){.light,.road{display:none}.sky{bottom:60%}button{padding:5px;font-size:10px}}
+.off *,.off *:before,.off *:after{animation:none!important;transition:none!important}
+.off .night{display:none}
+@media(max-width:760px){
+ .light:nth-child(1),.light:nth-child(2){display:block;background:none;clip-path:none;width:15vw;top:0;bottom:0;background:linear-gradient(90deg,#ff2daf55,transparent);filter:none}
+ .light:nth-child(2){left:auto;right:0;background:linear-gradient(270deg,#31dfff55,transparent)}
+}
+@media(max-height:740px) and (min-width:761px){.hint{margin:16px auto 0}.info{padding:6px}main{padding:4px 0}.select{margin:13px 0 18px}h1{width:55vh}}
 </style>
-<header><b><svg viewBox="0 0 11 8" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H2V5H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM2 7h2v1H2zm5 0h2v1H7z"/></svg>ARIS ARCADE</b><div class="hearts" aria-hidden="true"><svg viewBox="0 0 11 9"><path id="heart" d="M1 0H4V1H5V2H6V1H7V0H10V1H11V4H10V5H9V6H8V7H7V8H6V9H5V8H4V7H3V6H2V5H1V4H0V1H1Z"/></svg><svg viewBox="0 0 11 9"><use href="#heart"/></svg><svg viewBox="0 0 11 9"><use href="#heart"/></svg></div></header>
+<div class="night" aria-hidden="true"><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="sky"></div><div class="road"></div></div><header><b><svg viewBox="0 0 11 8" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H2V5H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM2 7h2v1H2zm5 0h2v1H7z"/></svg>ARIS ARCADE</b><div class="hearts" aria-hidden="true"><svg viewBox="0 0 11 9"><path id="heart" d="M1 0H4V1H5V2H6V1H7V0H10V1H11V4H10V5H9V6H8V7H7V8H6V9H5V8H4V7H3V6H2V5H1V4H0V1H1Z"/></svg><svg viewBox="0 0 11 9"><use href="#heart"/></svg><svg viewBox="0 0 11 9"><use href="#heart"/></svg></div></header>
 <main>
 <h1 aria-label="Aris Games"><svg viewBox="-1 -1 60 10" aria-hidden="true"><defs>
 <linearGradient id="cyan" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#bfffff"/><stop offset=".49" stop-color="#42faff"/><stop offset="1" stop-color="#00a6fa"/></linearGradient>
@@ -57,18 +104,36 @@ footer b{color:#ffe078}
 <div class="grid">
 <a href="./aurora/"><div class="art"><img src="aurora.webp" alt=""></div><div class="info"><div><div class="meta">01<i></i>无尽跑酷</div><h2>Aurora Express</h2></div><span class="play">开始游戏</span></div></a>
 <a href="./bell-and-bow/"><div class="art"><img src="bell.webp" alt=""></div><div class="info"><div><div class="meta">02<i></i>模拟经营</div><h2>Bell &amp; Bow</h2></div><span class="play">开始游戏</span></div></a>
+<a href="./lastfish/"><div class="art"><img src="lastfish.svg" alt=""></div><div class="info"><div><div class="meta">03<i></i>极限闪避</div><h2>LastFish</h2></div><span class="play">开始游戏</span></div></a>
+<a href="./tidebay/"><div class="art"><img src="tidebay.svg" alt=""></div><div class="info"><div><div class="meta">04<i></i>洗车维修</div><h2>TideBay</h2></div><span class="play">开始游戏</span></div></a>
 </div>
 <div class="hint"><kbd>←</kbd><kbd>→</kbd> 选择游戏　<kbd>ENTER</kbd> 开始</div>
 </main>
-<footer><span>© ARIS GAMES</span><b>FREE PLAY</b></footer>
+<footer><span>© ARIS GAMES</span><button id="switch">灯效</button><b>FREE PLAY</b></footer>
 <script>
+const sw=document.querySelector('#switch');
+function lights(on){
+ document.body.classList.toggle('off',!on);
+ sw.textContent=on?'灯效 · 开':'灯效 · 关';
+ sw.setAttribute('aria-pressed',String(on))
+}
+lights(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+try{if(localStorage.neon) lights(localStorage.neon==='on')}catch{}
+sw.onclick=()=>{lights(document.body.classList.contains('off'));try{localStorage.neon=document.body.classList.contains('off')?'off':'on'}catch{}};
+for(let i=0;i<48;i++){
+ let s=document.createElement('i');
+ s.style.cssText='left:'+(10+Math.random()*80)+'%;top:'+Math.random()*40+'%;color:'+(i%2?'#ff61dd':'#66fcff')+';animation-delay:-'+Math.random()*5+'s';
+ document.querySelector('.sky').appendChild(s)
+}
+
 const games=[...document.querySelectorAll('.grid a')];
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
- const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+ const cols=innerWidth>760?2:1; const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key];
  if(!step)return;
  e.preventDefault();
  const i=games.indexOf(document.activeElement);
  games[i<0?(step>0?0:games.length-1):(i+step+games.length)%games.length].focus()
 })
 </script></html>
+

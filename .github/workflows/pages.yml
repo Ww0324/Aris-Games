@@ -23,10 +23,13 @@ jobs:
           cat games.zip.part00 games.zip.part01 games.zip.part02 > games.zip
           echo '54bef58acf8324b7db814184c58d00ac32cde8c2d648333a55c05b4957cdfe93  games.zip' | sha256sum -c -
           unzip -q games.zip -d public
+          cat parts/web.0[0-9] > extra.zip
+          echo "60f7f4a1f6cc6d2d6ed38501b0fd8f1a03641cf63027c9bc35ad2cda888d2e64  extra.zip" | sha256sum -c -
+          unzip -q extra.zip -d public
           cp lobby.html public/index.html
-          cp aurora.webp bell.webp city.webp public/
+          cp aurora.webp bell.webp city.webp lastfish.svg tidebay.svg public/
           test -s public/index.html
-          for game in aurora bell-and-bow; do
+          for game in aurora bell-and-bow lastfish tidebay; do
             test -s public/$game/index.html
             test -s public/$game/Build/Site.wasm
           done
@@ -35,3 +38,4 @@ jobs:
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
+
