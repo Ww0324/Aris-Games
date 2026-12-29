@@ -30,7 +30,7 @@ jobs:
           cp -R FocusClass public/
           test -s public/FocusClass/index.html
           test -s public/FocusClass/Build/FocusClass_Web.wasm
-          cp aurora.webp bell.webp city.webp lastfish.svg tidebay.svg public/
+          cp room.webp chalk.webp public/
           test -s public/index.html
           for game in aurora bell-and-bow lastfish tidebay; do
             test -s public/$game/index.html
@@ -41,4 +41,5 @@ jobs:
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
+
 

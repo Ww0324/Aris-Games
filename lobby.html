@@ -1,140 +1,121 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aris Games · 霓虹街机厅</title>
-<meta name="theme-color" content="#08041e">
+<title>Aris Games · 雨夜游戏收藏架</title>
+<meta name="theme-color" content="#321623">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#06031e;color:white;font:16px system-ui,"Microsoft YaHei",sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center}
-body:before{content:"";z-index:-1;background:linear-gradient(#05022022,transparent 64%,#05032277),url(city.webp) center/100% 100%;position:fixed;inset:0}
-header,footer,.info,.meta,.hint,.select{display:flex;align-items:center;justify-content:space-between}
-header,footer,.select,.meta,.hint{font:bold 13px 'Courier New',monospace;letter-spacing:1.5px}
-header{width:100%;padding:24px 4% 10px;text-shadow:0 2px 6px #000}
-header b{display:flex;align-items:center;gap:12px;font-size:16px}
-header svg{width:34px;fill:#5afcff;filter:drop-shadow(0 0 7px #00caff)}
-.hearts{color:#ff4ca5;letter-spacing:5px;filter:drop-shadow(0 0 5px #fa198c);display:flex;gap:7px}
-.hearts svg{fill:currentColor;width:21px;filter:none}
-main{width:min(76%,1070px);margin:auto 0;padding:24px 0 36px}
-h1{margin:0 auto;max-width:720px;width:77%;transform:skew(-8deg);filter:drop-shadow(0 5px 1px #14022d) drop-shadow(0 0 19px #831cff88)}
-h1 svg{width:100%;display:block;overflow:visible}
-.select{justify-content:center;gap:18px;color:#ffdc66;text-shadow:0 0 12px #ff7600a8;margin:clamp(28px,4.6vh,60px) 0 25px;font-size:16px;letter-spacing:4px}
-.select:before,.select:after{content:"";width:66px;height:8px;background:repeating-linear-gradient(110deg,#ffbe4f 0 5px,transparent 5px 9px);mask-image:linear-gradient(90deg,transparent,black)}
-.select:after{transform:rotate(180deg)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,40px)}
-a{--c:#40faff;--glow:#03dbfb66;display:block;background:linear-gradient(145deg,#142043,#090820 72%);color:white;text-decoration:none;border:2px solid var(--c);border-radius:15px;padding:8px;box-shadow:0 0 0 5px #0c0626,0 0 0 6px var(--glow),0 0 26px var(--glow),inset 0 0 15px var(--glow),0 11px 0 #09041f;transition:transform .18s,box-shadow .18s;position:relative}
-a+a{--c:#ff55ba;--glow:#ff169d77;background:linear-gradient(145deg,#331843,#110826 72%)}
-a:hover,a:focus-visible{transform:translateY(-7px);box-shadow:0 0 0 4px #120928,0 0 0 6px var(--c),0 0 42px var(--glow),inset 0 0 22px var(--glow);outline:none}
-.art{position:relative;overflow:hidden;border-radius:8px;background:#110832}
-.art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#10032a20 3px 4px);box-shadow:inset 0 0 16px #0c092783}
-img{display:block;width:100%;aspect-ratio:2.18;object-fit:cover;transition:transform .35s}
-a:hover img,a:focus-visible img{transform:scale(1.045)}
-.info{padding:18px 14px 15px;gap:6px}
-.meta{justify-content:start;color:var(--c);font-size:12px;gap:10px}
-.meta i{background:var(--c);width:4px;height:4px}
-h2{margin:6px 0 0;letter-spacing:-.6px;font:bold clamp(21px,2.1vw,32px) Arial,sans-serif}
-.play{display:flex;justify-content:center;align-items:center;gap:9px;background:var(--c);padding:11px 17px;border-radius:5px;color:#0c0926;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 54%,#180526),0 0 18px var(--glow);font-weight:900;white-space:nowrap;font-size:14px}
-.play:before{content:"";border:6px solid transparent;border-left:9px solid;border-right:0}
-a:active .play{transform:translateY(3px)}
-.hint{width:fit-content;margin:40px auto 0;gap:12px;background:#090522ed;border:1px solid #62449b;border-radius:8px;padding:10px 18px;color:#e1dcff;font-size:13px;letter-spacing:1px}
-kbd{border:1px solid #9b90d5;border-bottom-width:3px;padding:3px 7px;border-radius:4px;color:#fff;background:#211842}
-footer{padding:16px 4%;color:#c9b7ed;width:100%;font-size:12px;text-shadow:0 1px 5px #000;background:linear-gradient(transparent,#05021ad9)}
-footer b{color:#ffe078}
-@media(max-width:1050px){main{width:83%}.info{padding:14px 6px}.play{padding:10px}.meta{letter-spacing:0}}
-@media(max-width:760px){main{width:min(87%,480px);padding:16px 0}body:before{background-size:auto 100%,auto 100%;background-position:center,28% center}header{padding:17px 6%}header b{font-size:12px}header svg{width:26px}.hearts svg{width:16px}h1{width:94%}.grid{grid-template-columns:1fr;gap:25px}.select{font-size:12px;letter-spacing:2px;margin:23px 0 20px;gap:10px}.select:before,.select:after{width:32px}img{aspect-ratio:2.65}.info{padding:11px 6px 8px}.play{font-size:13px}.hint{display:none}footer{font-size:10px;letter-spacing:.5px;padding:18px 6%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-body{isolation:isolate}
-body:before{z-index:-3}
-.night,.light,.sky,.road{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.night{z-index:-2}
-.light{background:url(city.webp) center/100% 100%;filter:brightness(1.8) saturate(1.22);mix-blend-mode:screen;animation:neon 5.7s linear infinite}
-.light:nth-child(1){clip-path:inset(10% 93% 72% 0)}
-.light:nth-child(2){clip-path:inset(9% 0 72% 93%);animation-delay:-3.2s}
-.light:nth-child(3){clip-path:inset(28% 87% 45% 0);animation:breath 3.3s ease-in-out infinite alternate}
-.light:nth-child(4){clip-path:inset(28% 0 45% 87%);animation:breath 3.9s ease-in-out -3s infinite alternate}
-.light:nth-child(5){clip-path:inset(76% 0 0);animation:breath 2.8s ease-in-out -1s infinite alternate;mask-image:linear-gradient(90deg,black,transparent 28%,transparent 72%,black)}
-@keyframes neon{0%,33%,38%,45%,78%,100%{opacity:.66}35%,41%{opacity:.04}43%,69%{opacity:1}87%{opacity:.24}}
-@keyframes breath{from{opacity:.04}to{opacity:.7}}
-.sky i{position:absolute;width:3px;height:3px;background:currentColor;box-shadow:0 0 8px;animation:twinkle 4s infinite}
-@keyframes twinkle{0%,100%{opacity:.08;transform:scale(.4)}48%{opacity:1;transform:scale(1.2)}}
-.sky i:nth-child(5n){box-shadow:0 3px,0 -3px,3px 0,-3px 0,0 0 9px}
-.road{top:75%;mask-image:linear-gradient(transparent,#000 40%,transparent)}
-.road:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#ff48bc,#64ffff,#ff48bc);box-shadow:0 0 12px #e718fa;animation:travel 4s ease-in infinite}
-@keyframes travel{from{transform:translateY(0);opacity:.12}to{transform:translateY(25vh);opacity:.65}}
-.select:before,.select:after{animation:dash 1s steps(10) infinite}
-@keyframes dash{to{background-position:19.16px 0}}
-.hearts svg{animation:beat 4s infinite}
-.hearts svg:nth-child(2){animation-delay:.22s}.hearts svg:nth-child(3){animation-delay:.44s}
-@keyframes beat{0%,14%,100%{transform:scale(1)}7%{transform:scale(1.22);fill:#ffd0ee}}
-.grid a:nth-child(3){--c:#ffd365;--glow:#ffab3266;background:linear-gradient(145deg,#40213e,#100921 72%)}
-.grid a:nth-child(4){--c:#74ffbd;--glow:#24ffa655;background:linear-gradient(145deg,#122946,#080f26 72%)}
-button{cursor:pointer;color:#b2faff;background:#090522dc;border:1px solid #6260a1;border-radius:6px;padding:6px 10px;font:bold 12px monospace}
-button:hover{border-color:cyan}
-@media(min-width:761px){
- header{padding:12px 4% 0}footer{padding:4px 4% 10px}
- main{width:min(75%,1100px,max(680px,115vh));padding:10px 0}
- h1{width:min(62%,72vh)}
- .select{margin:2.1vh 0;font-size:14px}
- .grid{gap:clamp(20px,3vh,32px) 2.3vw}
- .art img{aspect-ratio:3.13}
- .info{padding:10px 10px 6px}
- .play{padding:8px 13px;font-size:13px}
- h2{font-size:clamp(20px,2.7vh,30px);margin-top:3px}
- .hint{margin:3vh auto 0;padding:6px 14px}
-}
-@media(max-width:760px){.light,.road{display:none}.sky{bottom:60%}button{padding:5px;font-size:10px}}
-.off *,.off *:before,.off *:after{animation:none!important;transition:none!important}
-.off .night{display:none}
-@media(max-width:760px){
- .light:nth-child(1),.light:nth-child(2){display:block;background:none;clip-path:none;width:15vw;top:0;bottom:0;background:linear-gradient(90deg,#ff2daf55,transparent);filter:none}
- .light:nth-child(2){left:auto;right:0;background:linear-gradient(270deg,#31dfff55,transparent)}
-}
-@media(max-height:740px) and (min-width:761px){.hint{margin:16px auto 0}.info{padding:6px}main{padding:4px 0}.select{margin:13px 0 18px}h1{width:55vh}}
-</style>
-<div class="night" aria-hidden="true"><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="sky"></div><div class="road"></div></div><header><b><svg viewBox="0 0 11 8" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H2V5H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM2 7h2v1H2zm5 0h2v1H7z"/></svg>ARIS ARCADE</b><div class="hearts" aria-hidden="true"><svg viewBox="0 0 11 9"><path id="heart" d="M1 0H4V1H5V2H6V1H7V0H10V1H11V4H10V5H9V6H8V7H7V8H6V9H5V8H4V7H3V6H2V5H1V4H0V1H1Z"/></svg><svg viewBox="0 0 11 9"><use href="#heart"/></svg><svg viewBox="0 0 11 9"><use href="#heart"/></svg></div></header>
-<main>
-<h1 aria-label="Aris Games"><svg viewBox="-1 -1 60 10" aria-hidden="true"><defs>
-<linearGradient id="cyan" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#bfffff"/><stop offset=".49" stop-color="#42faff"/><stop offset="1" stop-color="#00a6fa"/></linearGradient>
-<linearGradient id="pink" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#ffabf7"/><stop offset=".49" stop-color="#ff52d3"/><stop offset="1" stop-color="#fb1683"/></linearGradient>
-<path id="A" fill-rule="evenodd" d="M0 7V1H1V0H5V1H6V7H4V5H2V7ZM2 2V3.5H4V2Z"/>
-<path id="S" d="M1 0H6V1.6H2V2.7H5V3.4H6V6H5V7H0V5.4H4V4.3H1V3.6H0V1H1Z"/>
-<g id="aris"><use href="#A"/><path fill-rule="evenodd" d="M7 7V0H12V1H13V4H12V5H13V7H11V5H10V4.5H9V7ZM9 1.6V3H11V1.6Z"/><path d="M14 0H16V7H14Z"/><use href="#S" x="17"/></g>
-<g id="games"><path d="M26 1H27V0H32V1.7H28V5.3H30V4.3H29V3H32V7H27V6H26Z"/><use href="#A" x="33"/><path d="M40 7V0H42V1H43V2H44V1H45V0H47V7H45V3H44V5H43V3H42V7ZM48 0H53V1.6H50V2.7H53V4.3H50V5.4H53V7H48Z"/><use href="#S" x="54"/></g></defs>
-<g transform="scale(.965 1)"><g stroke="#100435" stroke-width=".72"><use href="#aris" y=".75" fill="#2440af"/><use href="#games" y=".75" fill="#a31388"/></g><use href="#aris" y=".65" fill="#2440af"/><use href="#games" y=".65" fill="#a31388"/><use href="#aris" fill="url(#cyan)"/><use href="#games" fill="url(#pink)"/></g></svg></h1>
-<div class="select">SELECT GAME</div>
-<div class="grid">
-<a href="./aurora/"><div class="art"><img src="aurora.webp" alt=""></div><div class="info"><div><div class="meta">01<i></i>无尽跑酷</div><h2>Aurora Express</h2></div><span class="play">开始游戏</span></div></a>
-<a href="./bell-and-bow/"><div class="art"><img src="bell.webp" alt=""></div><div class="info"><div><div class="meta">02<i></i>模拟经营</div><h2>Bell &amp; Bow</h2></div><span class="play">开始游戏</span></div></a>
-<a href="./lastfish/"><div class="art"><img src="lastfish.svg" alt=""></div><div class="info"><div><div class="meta">03<i></i>极限闪避</div><h2>LastFish</h2></div><span class="play">开始游戏</span></div></a>
-<a href="./tidebay/"><div class="art"><img src="tidebay.svg" alt=""></div><div class="info"><div><div class="meta">04<i></i>洗车维修</div><h2>TideBay</h2></div><span class="play">开始游戏</span></div></a>
-<a href="./FocusClass/"><div class="art"><img src="FocusClass/cover.webp" alt=""></div><div class="info"><div><div class="meta">05<i></i>校园节奏</div><h2>上课专心点！</h2></div><span class="play">开始游戏</span></div></a>
-</div>
-<div class="hint"><kbd>←</kbd><kbd>→</kbd> 选择游戏　<kbd>ENTER</kbd> 开始</div>
-</main>
-<footer><span>© ARIS GAMES</span><button id="switch">灯效</button><b>FREE PLAY</b></footer>
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at top,#522233,#2c1322 68%,#1d1019);color:#ffecd3;font:16px system-ui,"Microsoft YaHei",sans-serif}
+button,input,a{font:inherit;color:inherit}a{text-decoration:none}button{cursor:pointer;background:none;border:0;padding:0}button:hover,a:hover{color:#ffb88d}:focus-visible{outline:3px solid #ffca86;outline-offset:3px}
+header{overflow:hidden;position:relative;background:#24182c}
+.room{width:100%;aspect-ratio:1585/319;position:relative;background:url(room.webp) top center/100% auto}
+.room:before,.room:after{content:"";position:absolute;inset:0;background:inherit;pointer-events:none}
+.room:before{clip-path:polygon(6% 0,26% 0,26% 53%,6% 53%);filter:brightness(1.45);animation:sign 6s linear infinite}
+.room:after{clip-path:inset(58% 57% 28% 38%);filter:brightness(1.8);animation:pulse 2s infinite alternate}
+@keyframes pulse{from{opacity:0}to{opacity:1}}
+@keyframes sign{0%,62%,68%,72%,100%{opacity:.15}65%,70%{opacity:1}85%{opacity:.68}}
+.rain{position:absolute;left:65%;width:31%;height:75%;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 93%,65% 100%,0 90%)}
+.rain i{position:absolute;top:-12%;background:#c1ddff88;width:2px;height:10%;animation:fall .8s linear infinite}
+@keyframes fall{to{transform:translate(-6px,0);top:100%}}
+main{width:min(100%,1610px);margin:auto;padding:0 2.4% 4%;flex:1}
+nav,.tools,.tabs,.actions,h1,.radio{display:flex;align-items:center}
+nav{gap:3vw;padding:clamp(16px,1.6vw,30px) 1.5%;flex-wrap:wrap}
+h1{font-size:clamp(20px,2vw,34px);letter-spacing:.06em;margin:0;gap:14px}
+.cat{width:72px;height:43px;background:url(room.webp) 3.95% 35.9%/2201.39% auto}
+.tabs,.tools{gap:12px}.tools{margin-left:auto}
+.tabs button,input,.radio,dialog a,.file{border:1px solid #c99c93;border-radius:10px;padding:7px 18px;white-space:nowrap}
+.tabs button[aria-pressed=true],.active{background:#ffa679;color:#301522;border-color:#ffae81;font-weight:700}
+input{background:#180d1b66;padding:8px 14px;width:clamp(145px,16vw,300px);border-radius:30px}
+input::placeholder{color:#d9bfb7}.radio{border:none;color:#ffc68d;gap:9px;font-weight:bold;padding:6px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,36px) 1.6vw}
+article{--ink:#652436;--line:#b65569;min-width:0;background:linear-gradient(125deg,color-mix(in srgb,var(--ink),white 12%),var(--ink));border-radius:5% 5% 4% 4%;box-shadow:inset 0 0 0 2px var(--line),inset 0 -6px 0 #0003,0 5px 0 var(--ink),0 10px 0 #140914,0 17px 18px #100613a6;transition:transform .2s;position:relative}
+article:hover,article:focus-within{transform:translateY(-7px);z-index:1}
+article>a{display:block;border-radius:14px}
+.art{display:block;aspect-ratio:366/386;position:relative;overflow:hidden;border-radius:5% 5% 2% 2%;background:url(room.webp) var(--x) 67.66% /433.06% auto}
+.art:after{content:'▶  开始游戏';background:#24121deb;border:1px solid #ffc58a;position:absolute;bottom:10%;left:50%;transform:translate(-50%,8px);color:#ffe3b7;font:bold 14px system-ui;white-space:nowrap;padding:8px 18px;border-radius:20px;opacity:0;transition:.2s}
+article a:hover .art:after,article a:focus-visible .art:after{opacity:1;transform:translate(-50%,0)}
+.new{background:linear-gradient(120deg,#859e9d,#294b52);box-shadow:inset 0 0 0 4px #91b3af,inset 0 0 0 10px #456568}
+.new img{position:absolute;left:7%;top:5%;width:86%;height:89%;object-fit:cover;border-radius:4%;box-shadow:0 0 0 4px #142a30}
+.new b{position:absolute;top:5%;left:7%;font:bold clamp(14px,1.5vw,25px) Georgia;color:#301724;background:#ffdda4;border-radius:6px;padding:1% 4%;box-shadow:0 2px 0 2px #2d191d}
+h2{margin:1.5% 6% 0;font:bold clamp(15px,1.88vw,32px) Georgia,"Noto Serif CJK SC",serif;white-space:nowrap}
+.actions{justify-content:space-between;margin:1% 6% 4%}
+.actions button{min-height:38px;display:flex;align-items:center;gap:7px;font-size:14px}
+.like span{font:26px Arial;color:#ff9780}.like[aria-pressed=true] span{color:#ff776b}
+.share{border:1px solid #ffdbaf;border-radius:8px;padding:0 10px}
+footer{text-align:center;font:bold clamp(12px,1.2vw,18px) Georgia;letter-spacing:.18em;background:#ffebcc;color:#48231e;padding:18px 0}
+footer span{margin:0 1.6em}
+dialog{width:min(420px,91vw);background:#321929;color:#ffedd8;border:1px solid #e2a683;border-radius:18px;padding:24px;box-shadow:0 12px 55px #0009}
+dialog::backdrop{background:#120817b8}dialog h3{margin:0 0 20px;color:#ffbc87;letter-spacing:.1em}
+dialog a,.file{display:block;margin:12px 0;text-align:center;cursor:pointer}
+dialog p{font-size:14px;color:#e5c8bf;overflow-wrap:anywhere}audio{width:100%}
+#close{float:right;font-size:22px}#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#ffe4c2;color:#391424;border-radius:10px;padding:10px 22px;z-index:5;white-space:nowrap}
+@media(max-width:1150px){nav{gap:14px}.tabs{gap:6px}.tabs button{padding:6px 11px}.cat{display:none}.actions button{font-size:12px}}
+@media(max-width:960px){.tabs{order:3;width:100%}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}h2{font-size:2.5vw}}
+@media(max-width:700px){.room{width:140%;margin-left:-5%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 3vw}main{padding:0 3% 40px}nav{padding:16px 0}.tools{gap:3px}h1{font-size:18px}.radio{font-size:13px}.tabs{justify-content:space-between;font-size:14px}.tabs button{padding:6px 9px}h2{font-size:3.65vw}.share{padding:0 7px}.actions button{min-height:32px}.actions{margin-bottom:7%}footer{letter-spacing:.1em}footer span{margin:0 .6em}input{width:28vw;font-size:13px;padding:7px 10px}}
+@media(max-width:410px){.radio{font-size:0;gap:0}.radio span{font-size:21px}input{width:34vw}.tabs button{padding:6px 7px}.tabs{gap:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.room:before,.room:after,.rain{display:none}article:hover,article:focus-within{transform:none}}
+</style></head>
+<body><header><div class="room" role="img" aria-label="Aris Games，雨夜里的像素游戏房"><div class="rain"></div></div></header>
+<main><nav aria-label="游戏选择">
+<h1><span class="cat"></span>游戏收藏架</h1><div class="tabs"></div>
+<div class="tools"><input id="query" type="search" placeholder="搜索游戏…" aria-label="搜索游戏"><button class="radio" aria-label="音乐与歌单"><span>♫</span> Aris Radio</button></div>
+</nav><section class="grid" aria-label="游戏卡带"></section><p id="empty" hidden></p></main>
+<footer>ARIS GAMES<span>|</span>FREEDOM &amp; PASSION</footer>
+<dialog><button id="close" aria-label="关闭">×</button><h3>♫　ARIS RADIO</h3>
+<a class="active" target="_blank" rel="noopener noreferrer" href="https://music.163.com/playlist?id=14323482540">在网易云音乐打开 Aris 歌单 ↗</a>
+<p>歌单在新标签页打开，播放由网易云音乐控制。</p>
+<label class="file" for="music">选择本机音乐</label><input hidden id="music" type="file" multiple accept="audio/*">
+<p id="track">音乐只在本机播放，不上传。</p><audio hidden controls></audio><button id="next" hidden>下一首 ▶</button></dialog>
+<div role="status" id="toast" hidden></div>
 <script>
-const sw=document.querySelector('#switch');
-function lights(on){
- document.body.classList.toggle('off',!on);
- sw.textContent=on?'灯效 · 开':'灯效 · 关';
- sw.setAttribute('aria-pressed',String(on))
+const $=s=>document.querySelector(s), grid=$('.grid'),query=$('#query'),dialog=$('dialog');
+const games=[
+ ['aurora','Aurora Express','动作','圣诞 跑酷 极光',35,'#652436','#b65569'],
+ ['bell-and-bow','Bell & Bow','经营','圣诞 礼品 包装',418,'#49253e','#906080'],
+ ['lastfish','LastFish · 刀下留鱼','动作','躲避 休闲',802,'#292b4b','#6f77a5'],
+ ['tidebay','TideBay · 潮汐车坊','经营','模拟 洗车 维修',1185,'#27372e','#7b926b'],
+ ['FocusClass','上课专心点！','节奏','Focus Class 粉笔 校园',null,'#24434b','#739d9a']
+];
+let tab='全部',timer,likes=new Set();
+try{likes=new Set(JSON.parse(localStorage.getItem('aris-hearts')||'[]'))}catch{}
+function toast(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2400)}
+for(const name of ['全部',...new Set(games.map(g=>g[2])),'我的喜欢']){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{tab=name;render()};$('.tabs').append(b)
 }
-lights(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-try{if(localStorage.neon) lights(localStorage.neon==='on')}catch{}
-sw.onclick=()=>{lights(document.body.classList.contains('off'));try{localStorage.neon=document.body.classList.contains('off')?'off':'on'}catch{}};
-for(let i=0;i<48;i++){
- let s=document.createElement('i');
- s.style.cssText='left:'+(10+Math.random()*80)+'%;top:'+Math.random()*40+'%;color:'+(i%2?'#ff61dd':'#66fcff')+';animation-delay:-'+Math.random()*5+'s';
- document.querySelector('.sky').appendChild(s)
+function render(){
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===tab));
+ grid.replaceChildren();
+ games.forEach(([slug,title,tag,words,x,ink,line],i)=>{
+ if(tab!=='全部' && !(tab==='我的喜欢'?likes.has(slug):tab===tag))return;
+ if(![title,words,tag,slug].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))return;
+ const el=document.createElement('article');el.style.cssText='--ink:'+ink+';--line:'+line+';--x:'+100*x/1219+'%';
+ el.innerHTML='<a><span class="art"></span><h2></h2></a><div class="actions"><button class="like"></button><button class="share"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v5C7 8 3 13 2 21c3-4 6-6 12-6v5l9-9z"/></svg></button></div>';
+ const a=el.querySelector('a'),like=el.querySelector('.like'),share=el.querySelector('.share');
+ a.href='./'+slug+'/';a.querySelector('h2').textContent=title;
+ if(x===null){let art=a.querySelector('.art');art.classList.add('new');art.innerHTML='<img src="chalk.webp" alt=""><b>'+String(i+1).padStart(2,'0')+'</b>'}
+ function paint(){let on=likes.has(slug);like.setAttribute('aria-pressed',on);like.setAttribute('aria-label',(on?'取消喜欢 ':'喜欢 ')+title);like.innerHTML=on?'<span>♥</span> 已喜欢':'<span>♡</span> 喜欢'}
+ paint();like.onclick=()=>{likes.has(slug)?likes.delete(slug):likes.add(slug);paint();
+ try{localStorage.setItem('aris-hearts',JSON.stringify([...likes]));toast(likes.has(slug)?'已保存到此浏览器的「我的喜欢」':'已取消喜欢')}catch{toast('仅本次访问有效')}
+ if(tab==='我的喜欢')render()};
+ share.setAttribute('aria-label','分享 '+title);share.title='分享游戏直链';
+ share.onclick=async()=>{const url=a.href;try{if(navigator.share){await navigator.share({title,url});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);toast('游戏链接已复制')}catch{prompt('复制游戏链接',url)}};
+ grid.append(el)
+ });
+ $('#empty').hidden=!!grid.children.length;$('#empty').textContent=tab==='我的喜欢'&&!likes.size?'点击卡带下方的爱心，把游戏收藏到这个浏览器。':'没有匹配的卡带，试试其他关键词或分类。'
 }
-
-const games=[...document.querySelectorAll('.grid a')];
+query.oninput=render;render();
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
- const cols=innerWidth>760?2:1; const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key];
- if(!step)return;
- e.preventDefault();
- const i=games.indexOf(document.activeElement);
- games[i<0?(step>0?0:games.length-1):(i+step+games.length)%games.length].focus()
-})
-</script></html>
-
+ if(dialog.open||e.target===query||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ const links=[...grid.querySelectorAll('a')],n=links.length,cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+ const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];if(!n||!step)return;
+ e.preventDefault();const i=links.indexOf(document.activeElement);links[i<0?(step>0?0:n-1):(i+step+n)%n].focus()
+});
+for(let i=0;i<54;i++){let drop=document.createElement('i');drop.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*.7+.55)+'s;animation-delay:-'+Math.random()*2+'s';$('.rain').append(drop)}
+$('.radio').onclick=()=>dialog.showModal();$('#close').onclick=()=>dialog.close();
+const audio=$('audio');let list=[],idx=0;
+function play(){if(!list.length)return;if(audio.src)URL.revokeObjectURL(audio.src);audio.src=URL.createObjectURL(list[idx]);$('#track').textContent=list[idx].name;audio.hidden=false;$('#next').hidden=list.length<2;audio.play().catch(()=>$('#track').textContent='请点击播放或换一个音频文件')}
+$('#music').onchange=e=>{if(e.target.files.length){list=[...e.target.files];idx=0;play()}};
+$('#next').onclick=audio.onended=()=>{idx=(idx+1)%list.length;play()};
+$('dialog a').onclick=()=>audio.pause();
+</script></body></html>
