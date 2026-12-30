@@ -130,7 +130,30 @@ $('.radio').onclick=()=>dialog.showModal();$('#close').onclick=()=>dialog.close(
 // Add published tracks here as {title, artist, src:'music/filename.mp3'}.
 const playlist=[
  {title:'不得不爱 (R&B心动版)',artist:'小咪 / cici_',src:'music/budebuai.mp3'},
- {title:'爱 (I Love You 3000 Chinese Version)',artist:'王嘉尔',src:'music/love3000.mp3'}
+ {title:'爱 (I Love You 3000 Chinese Version)',artist:'王嘉尔',src:'music/love3000.mp3'},
+ {"artist": "杨和苏KeyNG", "title": "罗马", "src": "music/aris03.mp3"},
+ {"artist": "周兴哲", "title": "Rollercoasters", "src": "music/aris04.mp3"},
+ {"artist": "莫宰羊, Tyson Yoshi, 派伟俊, 娄峻硕, Juice Boy", "title": "玛格莉塔 Margarita", "src": "music/aris05.mp3"},
+ {"artist": "Zy", "title": "爱我的话 给我回答", "src": "music/aris06.mp3"},
+ {"artist": "曾轩, TBunny", "title": "6AM 9PM feat. TBunny (Prod. Nic Nac)", "src": "music/aris07.mp3"},
+ {"artist": "邓福如 AFÜ", "title": "Me & U", "src": "music/aris08.mp3"},
+ {"artist": "方大同", "title": "三人游", "src": "music/aris09.mp3"},
+ {"artist": "纪佳松", "title": "水泼落地难收回2009", "src": "music/aris10.mp3"},
+ {"artist": "Say Mo", "title": "LIL BIT (Speed Up)", "src": "music/aris11.mp3"},
+ {"artist": "Stevie Hoang", "title": "Before You Break My Heart", "src": "music/aris12.mp3"},
+ {"artist": "TC", "title": "Leave Me Alone（寂寞作伴）", "src": "music/aris13.mp3"},
+ {"artist": "Venoflame", "title": "day after day", "src": "music/aris14.mp3"},
+ {"artist": "XMASwu(吴骜)", "title": "7 %", "src": "music/aris15.mp3"},
+ {"artist": "Olivia Marsh", "title": "Strategy", "src": "music/aris16.mp3"},
+ {"artist": "passengerprincess", "title": "EVERLASTING", "src": "music/aris17.mp3"},
+ {"artist": "Leino, 李大奔BENZO", "title": "Turn off Your Phone", "src": "music/aris18.mp3"},
+ {"artist": "MONGYEON", "title": "City Light Drift", "src": "music/aris19.mp3"},
+ {"artist": "Nelly, Kelly Rowland", "title": "Dilemma", "src": "music/aris20.mp3"},
+ {"artist": "Demxntia", "title": "tonight, pt. II", "src": "music/aris21.mp3"},
+ {"artist": "Jagged Edge, Ashanti", "title": "Put A Little Umph In It (Album Version)", "src": "music/aris22.mp3"},
+ {"artist": "LAUV", "title": "Paris in the Rain", "src": "music/aris23.mp3"},
+ {"artist": "Aioz", "title": "22秒", "src": "music/aris24.mp3"},
+ {"artist": "Demxntia", "title": "c'est la vie", "src": "music/aris25.mp3"}
 ];
 const audio=$('audio'),playBtn=$('#play'),queue=$('#queue'),modes=['顺序播放','单曲循环','循环歌单'];
 let idx=0,mode=0;
@@ -140,14 +163,14 @@ function sync(){
  [...$('#modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
  playBtn.textContent=audio.paused?'▶ 播放':'Ⅱ 暂停';
  $('.radio span').textContent=audio.paused?'♫':'♬';
- if(playlist.length)$('#track').textContent=playlist[idx].title
+ if(playlist.length)$('#track').textContent=(idx+1)+' / '+playlist.length+'　'+playlist[idx].title
 }
 function start(i){
  if(!playlist.length)return;
  idx=(i+playlist.length)%playlist.length;
  if(audio.getAttribute('src')!==playlist[idx].src)audio.src=playlist[idx].src;
  else audio.currentTime=0;
- sync();resume()
+ sync();queue.children[idx].scrollIntoView({block:'nearest'});resume()
 }
 function resume(){audio.play().catch(e=>{if(e.name!=='AbortError')$('#track').textContent='暂时无法播放，请重新选曲。'})}
 playlist.forEach(({title,artist},i)=>{
