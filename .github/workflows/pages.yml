@@ -27,6 +27,10 @@ jobs:
           echo "60f7f4a1f6cc6d2d6ed38501b0fd8f1a03641cf63027c9bc35ad2cda888d2e64  extra.zip" | sha256sum -c -
           unzip -q extra.zip -d public
           cp lobby.html public/index.html
+          mkdir -p public/music
+          cp music/*.mp3 public/music/
+          test -s public/music/budebuai.mp3
+          test -s public/music/love3000.mp3
           cp -R FocusClass public/
           test -s public/FocusClass/index.html
           test -s public/FocusClass/Build/FocusClass_Web.wasm
@@ -43,5 +47,3 @@ jobs:
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
-
-

@@ -128,7 +128,10 @@ document.addEventListener('keydown',e=>{
 for(let i=0;i<54;i++){let drop=document.createElement('i');drop.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*.7+.55)+'s;animation-delay:-'+Math.random()*2+'s';$('.rain').append(drop)}
 $('.radio').onclick=()=>dialog.showModal();$('#close').onclick=()=>dialog.close();
 // Add published tracks here as {title, artist, src:'music/filename.mp3'}.
-const playlist=[];
+const playlist=[
+ {title:'不得不爱 (R&B心动版)',artist:'小咪 / cici_',src:'music/budebuai.mp3'},
+ {title:'爱 (I Love You 3000 Chinese Version)',artist:'王嘉尔',src:'music/love3000.mp3'}
+];
 const audio=$('audio'),playBtn=$('#play'),queue=$('#queue'),modes=['顺序播放','单曲循环','循环歌单'];
 let idx=0,mode=0;
 try{mode=Math.max(0,modes.indexOf(localStorage.getItem('aris-mode')))}catch{}
